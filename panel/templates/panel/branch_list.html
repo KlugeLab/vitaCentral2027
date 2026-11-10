@@ -1,0 +1,14 @@
+{% extends 'panel/base.html' %}
+{% block title %}Sucursales{% endblock %}
+{% block heading %}Sucursales{% endblock %}
+{% block subtitle %}Consulta y Administración de Sucursales{% endblock %}
+{% block heading_action %}
+<a href="{% url 'panel:resource_create' 'sucursales' %}" class="btn btn-primary"><i class="bi bi-shop-window me-1"></i>Nueva Sucursal</a>
+{% endblock %}
+{% block content %}
+<div class="card sc-surface"><div class="card-header bg-transparent"><h2 class="h6 mb-0">Directorio de sucursales y almacenes <span class="badge text-bg-secondary ms-2">{{ rows|length }}</span></h2></div>
+<div class="table-responsive"><table class="table align-middle table-hover mb-0 sc-data-table"><thead><tr><th>Código</th><th>Nombre</th><th>Tipo</th><th>Municipio / Estado</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead><tbody>
+{% for x in rows %}<tr><td><code class="text-body">{{ x.codigo }}</code></td><td class="fw-semibold">{{ x.nombre }}</td><td>{% if x.tipo == 'CENTRAL' %}<span class="badge text-bg-info"><i class="bi bi-building me-1"></i>Almacén central</span>{% else %}Sucursal{% endif %}</td><td>{{ x.municipio_nombre|default:'—' }}{% if x.estado_nombre %} / {{ x.estado_nombre }}{% endif %}</td><td>{% if x.activa %}<span class="badge text-bg-success">Activa</span>{% else %}<span class="badge text-bg-secondary">Inactiva</span>{% endif %}</td><td class="text-end"><a class="btn btn-sm btn-outline-info" title="Ver detalle" aria-label="Ver {{ x.nombre }}" href="{% url 'panel:sucursal_detail' x.uuid %}"><i class="bi bi-eye"></i></a> <a class="btn btn-sm btn-outline-secondary" title="Editar" aria-label="Editar {{ x.nombre }}" href="{% url 'panel:sucursal_edit' x.uuid %}"><i class="bi bi-pencil"></i></a></td></tr>
+{% empty %}<tr><td colspan="6" class="text-center py-4 text-body-secondary">No hay sucursales registradas.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

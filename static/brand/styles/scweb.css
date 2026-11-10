@@ -1,0 +1,151 @@
+:root { --sc-navy:#2E3B53; --sc-teal:#009FAB; --sc-border:#e5ebee; --sc-bg:#f5f8f9; }
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:#243449}
+.app-main{background:var(--sc-bg)}
+.app-header.navbar{border-bottom:2px solid var(--sc-teal);min-height:66px}
+.page-top-hint{font-weight:700;color:var(--sc-navy);letter-spacing:-.015em}
+.service-status{font-size:.8rem;color:#596a79;display:flex;align-items:center;gap:.45rem}
+.status-pip,.sc-dot{display:inline-block;width:.52rem;height:.52rem;border-radius:50%;background:#11a985;box-shadow:0 0 0 3px #dcf8ec}
+.app-sidebar{background-color:var(--sc-navy)!important}
+.sidebar-brand{min-height:76px;background:#263248!important;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand-link{padding:16px 20px!important}.brand-text{font-size:1.25rem;color:white!important}.brand-suite{color:#6ce1db}
+.sidebar-menu .nav-header{font-size:.69rem!important;letter-spacing:.12em;color:#a2b1c0!important;padding:14px 16px 8px!important;font-weight:700}
+.sidebar-menu .nav-link{border-radius:9px;margin:2px 9px;transition:background .15s ease}
+.sidebar-menu .nav-link.active{background:#009FAB!important;color:white!important;box-shadow:none}
+.sidebar-menu .nav-link:hover{background:rgba(0,159,171,.16)!important}
+.sidebar-menu .sc-disabled{opacity:.53;cursor:not-allowed}.sc-soon{font-size:.61rem;color:#b9c6cb;border:1px solid #758290;border-radius:6px;padding:1px 5px;margin-left:10px}
+.sidebar-note{margin:26px 18px 14px;padding:12px;color:#a6bac6;font-size:.73rem;border:1px solid rgba(255,255,255,.1);border-radius:10px;line-height:1.5}
+.app-content-header{padding-top:27px;padding-bottom:15px}.app-content-header h1{font-weight:760;color:var(--sc-navy);letter-spacing:-.035em}
+.sc-eyebrow{font-size:.69rem;letter-spacing:.16em;color:#008e99;font-weight:800;margin-bottom:8px}
+.sc-welcome{background:linear-gradient(116deg,#2E3B53 0%,#344962 78%,#186b77 130%);color:#fff;border-radius:14px;padding:28px 34px;display:flex;justify-content:space-between;align-items:center;min-height:173px;box-shadow:0 8px 24px rgba(46,59,83,.11)}
+.sc-welcome .sc-eyebrow{color:#70e6e1}.sc-welcome h2{font-size:1.55rem;font-weight:700;letter-spacing:-.03em}.sc-welcome p{color:#c9d5dc;max-width:600px;line-height:1.6}
+.sc-welcome-icon{font-size:5.7rem;opacity:.15}
+.sc-stat{display:flex;align-items:center;gap:16px;min-height:115px;background:white;border:1px solid var(--sc-border);border-radius:13px;padding:22px;color:inherit!important;text-decoration:none!important;box-shadow:0 3px 14px rgba(41,62,80,.04);position:relative}
+.sc-stat:hover{border-color:#8bced1;transform:translateY(-2px);transition:transform .2s ease}.sc-stat-icon{width:46px;height:46px;border-radius:11px;background:#e5f7f8;color:#009FAB;display:grid;place-items:center;font-size:1.25rem;flex-shrink:0}
+.sc-stat-number{font-size:1.8rem;font-weight:800;color:var(--sc-navy);line-height:1.15}.sc-stat-name{font-size:.85rem;color:#6c7c87;margin-top:3px}.sc-stat-arrow{position:absolute;right:18px;top:18px;color:#99a9b3}
+.sc-surface{border:1px solid var(--sc-border)!important;box-shadow:0 3px 16px rgba(48,64,82,.04)!important;border-radius:13px;overflow:hidden}
+.sc-surface .card-header{padding:20px 23px;border-bottom:1px solid var(--sc-border)}.sc-surface .card-body{padding:23px}
+.sc-actions{display:grid;gap:10px}.sc-actions a{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--sc-border);border-radius:9px;text-decoration:none;color:#2E3B53;font-size:.92rem;font-weight:600}.sc-actions a:hover{background:#f1fafb;border-color:#91dadc}.sc-actions a>i:first-child{font-size:1.1rem;color:#009FAB}.sc-actions a>i:last-child{margin-left:auto;color:#96a7ad}
+.sc-data-table thead{background:#f6f9fa}.sc-data-table th{font-size:.75rem;color:#66798b;text-transform:uppercase;letter-spacing:.055em;white-space:nowrap;padding:15px 18px}.sc-data-table td{font-size:.87rem;padding:16px 18px;vertical-align:middle}
+.sc-empty{text-align:center;padding:60px 20px;color:#6b7d8a}.sc-empty i{font-size:2.5rem;display:block;margin-bottom:14px;color:#b4c4cc}
+.sc-help-panel{background:#eaf5f5;border:1px solid #cfe7e9;border-radius:13px;padding:24px}.sc-help-panel h3{font-size:1.05rem;font-weight:700;color:var(--sc-navy);margin-top:16px}.sc-help-panel p{font-size:.88rem;color:#4e626b;line-height:1.6}
+.sc-perm-row{display:flex;align-items:center;gap:15px;border:1px solid var(--sc-border);padding:14px 16px;border-radius:9px;cursor:pointer;margin-bottom:9px}.sc-perm-row:hover{background:#f5fcfc}.sc-perm-row strong{display:block;color:var(--sc-navy);font-size:.91rem}.sc-perm-row small{color:#7c8b98;font-size:.78rem;display:block;margin-top:2px}
+.app-footer{padding:16px 26px;font-size:.78rem;color:#7c8e9a;background:#fff;border-top:1px solid #e2ebef}
+.sc-login-body{background:#f5f8f9}.sc-login-layout{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(420px,1fr)}
+.sc-login-art{background:linear-gradient(143deg,#233147,#2E3B53 55%,#176d77);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:55px 65px;color:white;position:relative;overflow:hidden}
+.sc-login-art:after{content:"";position:absolute;width:450px;height:450px;border:1px solid rgba(255,255,255,.12);border-radius:50%;bottom:-150px;right:-100px;box-shadow:0 0 0 90px rgba(0,159,171,.06),0 0 0 180px rgba(255,255,255,.02)}
+.sc-login-logo{max-width:260px;max-height:75px;object-fit:contain;object-position:left;position:relative;z-index:1}
+.sc-login-message{z-index:1;position:relative}.sc-login-message .sc-eyebrow{color:#7be6de}.sc-login-message h1{font-size:clamp(2.6rem,4vw,4.5rem);font-weight:800;letter-spacing:-.055em;line-height:1.12;margin:15px 0 24px}.sc-login-message p{color:#c7d7db;max-width:460px;font-size:1rem;line-height:1.7}.sc-login-brand-line{font-size:.85rem;color:#b4cbd2;z-index:1}
+.sc-login-form-side{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:50px 30px}.sc-login-card{max-width:410px;width:100%}.sc-login-card h2{font-size:2rem;font-weight:780;color:var(--sc-navy);letter-spacing:-.04em}.sc-login-card .form-control{padding:12px 14px;border-radius:8px}.sc-login-card .btn{border-radius:9px;font-weight:700}.sc-login-note{margin-top:25px;padding-top:18px;border-top:1px solid #dce5e9;color:#7c8b96;font-size:.78rem;line-height:1.5}
+@media(max-width:970px){.sc-login-layout{grid-template-columns:1fr}.sc-login-art{min-height:250px;padding:28px 40px}.sc-login-message h1{font-size:1.9rem;margin:10px 0}.sc-login-message p,.sc-login-brand-line{display:none}.sc-login-form-side{min-height:550px}}
+@media(max-width:600px){.sc-login-art{min-height:195px;padding:25px}.sc-login-form-side{padding:35px 22px}.service-status{display:none}.sc-welcome{padding:22px}.sc-welcome-icon{display:none}.sc-stat{min-height:96px}}
+
+
+/* Vita Suite · integración de controles de vita y tema oscuro AdminLTE 4 */
+.sc-header-actions .nav-link{display:flex;align-items:center;justify-content:center;min-height:44px;padding-inline:12px}
+.sc-header-actions .user-image{height:30px;width:30px;object-fit:cover}
+.sc-header-actions .user-menu .dropdown-menu{min-width:260px;max-width:min(92vw,320px)}
+.sc-header-actions .user-header{padding:20px 12px 14px;text-align:center}
+.sc-header-actions .user-header img{display:block;margin:0 auto 12px;width:80px;height:80px;object-fit:cover}
+.sc-header-actions .user-header p{margin:0;font-weight:650;font-size:1rem}
+.sc-header-actions .user-header p small{display:block;font-size:.78rem;font-weight:400;opacity:.88}
+.sc-header-actions .user-body{padding:14px}
+.sc-header-actions .user-footer{padding:12px;background:var(--bs-tertiary-bg)}
+.sidebar-menu .nav-treeview{padding-bottom:8px}
+.sidebar-menu .nav-treeview .nav-link{padding-left:26px;font-size:.88rem}
+.sidebar-menu .nav-treeview .nav-icon{font-size:.95rem;margin-right:.1rem}
+.sidebar-menu .nav-link.sc-disabled,.sidebar-menu .nav-link.sc-disabled:hover{background:transparent!important;opacity:.58;cursor:default;pointer-events:none}
+.sc-soon{white-space:nowrap;display:inline-block;vertical-align:middle}
+.sc-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc-fade-out{opacity:0;transition:opacity .3s ease}
+.sc-login-alternative{max-width:430px}
+.sc-login-alternative .card{border-top:3px solid var(--sc-teal)}
+.sc-login-alternative .card-body{padding:28px}
+.sc-login-alternative img{max-width:280px;max-height:120px;object-fit:contain}
+@media(max-width:750px){.sc-actions{grid-template-columns:1fr}.sc-header-actions .nav-link{padding-inline:7px}.sc-header-actions .user-image{height:27px;width:27px}}
+
+/* Overrides explícitos: la hoja scweb original está diseñada para fondo claro. */
+[data-bs-theme="dark"]{
+  --sc-border:#38495c;
+  --sc-bg:#151e29;
+  --sc-navy:#dce7f0;
+  --bs-body-color:#d9e4ec;
+  --bs-secondary-color:#a7b7c5;
+}
+[data-bs-theme="dark"] body{color:var(--bs-body-color)}
+[data-bs-theme="dark"] .app-main{background:var(--sc-bg)}
+[data-bs-theme="dark"] .app-content-header h1,
+[data-bs-theme="dark"] .page-top-hint,
+[data-bs-theme="dark"] .sc-stat-number,
+[data-bs-theme="dark"] .sc-help-panel h3,
+[data-bs-theme="dark"] .sc-perm-row strong{color:#e5eef5}
+[data-bs-theme="dark"] .sc-stat{background:var(--bs-body-bg);border-color:var(--sc-border);color:var(--bs-body-color)!important;box-shadow:none}
+[data-bs-theme="dark"] .sc-stat:hover{border-color:#299da9;background:#223647}
+[data-bs-theme="dark"] .sc-stat-name,
+[data-bs-theme="dark"] .sc-stat-arrow,
+[data-bs-theme="dark"] .sc-data-table th,
+[data-bs-theme="dark"] .sc-empty,
+[data-bs-theme="dark"] .sc-perm-row small{color:#a9bbc9}
+[data-bs-theme="dark"] .sc-stat-icon{background:#183f46;color:#65d8de}
+[data-bs-theme="dark"] .sc-surface{border-color:var(--sc-border)!important;background:var(--bs-body-bg)}
+[data-bs-theme="dark"] .sc-surface .card-header{border-bottom-color:var(--sc-border)}
+[data-bs-theme="dark"] .sc-actions a{border-color:var(--sc-border);color:#e1eaf2;background:var(--bs-body-bg)}
+[data-bs-theme="dark"] .sc-actions a:hover{border-color:#397985;background:#213747}
+[data-bs-theme="dark"] .sc-actions a>i:last-child{color:#9daebb}
+[data-bs-theme="dark"] .sc-data-table thead{background:#1e2b38}
+[data-bs-theme="dark"] .sc-help-panel{background:#213944;border-color:#345f68}
+[data-bs-theme="dark"] .sc-help-panel p{color:#bacbd4}
+[data-bs-theme="dark"] .sc-perm-row{border-color:var(--sc-border)}
+[data-bs-theme="dark"] .sc-perm-row:hover{background:#213747}
+[data-bs-theme="dark"] .app-footer{background:#1b2734;border-color:var(--sc-border);color:#a7b6c4}
+[data-bs-theme="dark"] .sc-login-body{background:var(--bs-body-bg)}
+[data-bs-theme="dark"] .sc-login-card h2{color:#e2edf5}
+[data-bs-theme="dark"] .sc-login-note{color:#a9bbca;border-color:#465667}
+[data-bs-theme="dark"] .sc-eyebrow{color:#50d4dc}
+[data-bs-theme="dark"] .sc-welcome .sc-eyebrow{color:#70e6e1}
+[data-bs-theme="dark"] .btn-outline-secondary{--bs-btn-color:#d4e0e9;--bs-btn-border-color:#7e93a3;--bs-btn-hover-color:#0f1822;--bs-btn-hover-bg:#cedae4;--bs-btn-hover-border-color:#cedae4}
+[data-bs-theme="dark"] .text-secondary{color:#9fb2c2!important}
+[data-bs-theme="dark"] .sc-login-art{background:linear-gradient(143deg,#233147,#2E3B53 55%,#176d77)}
+
+/* V3 · Ajuste de contraste del área principal y pie de página en modo oscuro.
+   AdminLTE utiliza variables para sus superficies: redefinimos aquí su contexto.
+   El tema claro mantiene el aspecto previo de vitaweb2027. */
+html[data-bs-theme="dark"] {
+  --sc-bg: #39414c; /* gris medio solicitado */
+  --lte-app-main-bg: #39414c;
+  --lte-app-footer-bg: #2c343e;
+  --bs-tertiary-bg: #39414c;
+}
+html[data-bs-theme="dark"] body.layout-fixed,
+html[data-bs-theme="dark"] .app-wrapper,
+html[data-bs-theme="dark"] .app-main,
+html[data-bs-theme="dark"] .app-content,
+html[data-bs-theme="dark"] .app-content-header {
+  background-color: #39414c !important;
+}
+html[data-bs-theme="dark"] .app-footer {
+  background-color: #2c343e !important;
+  color: #d6e1e8 !important;
+  border-top: 1px solid #505b68 !important;
+}
+html[data-bs-theme="dark"] .app-footer span{color:inherit}
+html[data-bs-theme="dark"] .sc-data-table thead th {
+  background-color:#25303c !important;
+  color:#d2dce5;
+  border-bottom-color:#425160;
+}
+html[data-bs-theme="dark"] .sc-assignment-badge,
+html[data-bs-theme="dark"] .sc-permission-badge{background:#214b54;color:#d7f4f4;border-color:#387480}
+html[data-bs-theme="dark"] .sc-detail-assignment{background:#283440;border-color:#485765}
+html[data-bs-theme="dark"] .sc-detail-pending{background:#423d30;border-color:#716041;color:#efe1bf}
+.sc-assignment-badge,.sc-permission-badge{display:inline-block;background:#e7f7f8;color:#17656a;border:1px solid #b5dfe2;font-weight:600;white-space:normal;text-align:left;line-height:1.4}
+.sc-employee-table td{vertical-align:middle}
+.sc-row-actions .btn{min-width:33px}
+.sc-detail-avatar{display:grid;place-items:center;width:54px;height:54px;background:#e5f7f8;color:#009FAB;border-radius:14px;font-size:1.8rem}
+.sc-detail-list{display:grid;grid-template-columns:120px 1fr;gap:10px;margin:0}
+.sc-detail-list dt{color:var(--bs-secondary-color);font-weight:600;font-size:.83rem}
+.sc-detail-list dd{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+.sc-detail-assignment{padding:17px;border:1px solid var(--sc-border);border-radius:11px;background:var(--bs-tertiary-bg)}
+.sc-detail-pending{padding:20px;border:1px solid #ead4a6;border-radius:11px;background:#fff9e9;color:#695324}
+
+/* Rol: insignia visual inspirada en el directorio de roles de vita. */
+.sc-role-icon { display:inline-flex; align-items:center; justify-content:center; min-width:2rem; min-height:2rem; border-radius:.5rem; font-size:1rem; }

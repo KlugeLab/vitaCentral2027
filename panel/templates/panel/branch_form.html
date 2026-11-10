@@ -1,0 +1,62 @@
+{% extends 'panel/base.html' %}
+{% load static %}
+{% block title %}{% if editing %}Editar Sucursal{% else %}Nueva Sucursal{% endif %}{% endblock %}
+{% block heading %}{% if editing %}Editar Sucursal o Almacén{% else %}Nueva Sucursal o Almacén{% endif %}{% endblock %}
+{% block subtitle %}Consulta y Administración de Sucursales{% endblock %}
+{% block heading_action %}<a class="btn btn-outline-secondary" href="{% url 'panel:resource_list' 'sucursales' %}"><i class="bi bi-arrow-left me-1"></i>Volver</a>{% endblock %}
+{% block content %}
+<form method="post" novalidate id="sc-branch-form" data-postal-root>{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+<div class="row g-4">
+<div class="col-xl-8">
+  <div class="card sc-surface mb-4"><div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-shop-window me-2"></i>Información general</h2></div>
+  <div class="card-body"><div class="row g-3">
+  {% for f in form %}{% if f.name == 'codigo' or f.name == 'nombre' or f.name == 'tipo' or f.name == 'activa' %}
+  <div class="col-md-6"><label class="form-label fw-semibold" for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="text-danger">*</span>{% endif %}</label>{{ f }}{% if f.errors %}<div class="small text-danger">{{ f.errors }}</div>{% endif %}</div>
+  {% endif %}{% endfor %}
+  </div></div></div>
+  <div class="card sc-surface mb-4"><div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-geo-alt me-2"></i>Dirección física</h2></div>
+  <div class="card-body"><div class="row g-3">
+  {% for f in form %}{% if f.name == 'estado' or f.name == 'municipio' or f.name == 'codigo_postal' or f.name == 'colonia' or f.name == 'calle' or f.name == 'numero_exterior' or f.name == 'numero_interior' %}
+  <div class="col-md-6"><label class="form-label fw-semibold" for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="text-danger">*</span>{% endif %}</label>{{ f }}{% if f.errors %}<div class="small text-danger">{{ f.errors }}</div>{% endif %}</div>
+  {% endif %}{% endfor %}
+  </div><div class="form-text mt-3">La lista se filtra en el orden Estado → Municipio → Código Postal → Colonia. Debes cargar el catálogo SEPOMEX en SCentralAPI.</div></div></div>
+  <div class="card sc-surface mb-4"><div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-receipt me-2"></i>Datos fiscales y de contacto</h2></div>
+  <div class="card-body"><div class="row g-3">
+  {% for f in form %}{% if f.name == 'domicilio_fiscal' or f.name == 'rfc' or f.name == 'correo' or f.name == 'telefono' %}
+  <div class="{% if f.name == 'domicilio_fiscal' %}col-12{% else %}col-md-6{% endif %}"><label class="form-label fw-semibold" for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="text-danger">*</span>{% endif %}</label>{{ f }}{% if f.errors %}<div class="small text-danger">{{ f.errors }}</div>{% endif %}</div>
+  {% endif %}{% endfor %}
+  </div><div class="form-text mt-2">El formato del RFC no equivale a una verificación ante el SAT.</div></div></div>
+  {% if editing %}
+  <div class="card sc-surface mb-4">
+    <div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-key me-2 text-primary"></i>Proveedores y llaves de esta sucursal</h2></div>
+    <div class="card-body">
+      <p class="text-body-secondary small">Selecciona un proveedor y captura la llave para registrar la relación. Si ya está vinculado, se reemplazará su llave y la relación quedará activa.</p>
+      {% if vinculo_form.non_field_errors %}<div class="alert alert-danger">{{ vinculo_form.non_field_errors }}</div>{% endif %}
+      <div class="row g-3">
+        {% for campo in vinculo_form %}
+        <div class="col-md-6">
+          <label for="{{ campo.id_for_label }}" class="form-label fw-semibold">{{ campo.label }}</label>
+          {{ campo }}
+          {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+          {% if campo.errors %}<div class="text-danger small mt-1">{{ campo.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="mt-3"><a class="small text-decoration-none" href="{% url 'panel:proveedor_list' %}"><i class="bi bi-truck me-1"></i>Administrar proveedores en Catálogos</a></div>
+      <hr class="my-4">
+      <h3 class="h6">Relaciones registradas</h3>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Proveedor</th><th>Llave</th><th>Estado</th></tr></thead><tbody>
+        {% for vinculo in claves_presentacion %}
+        <tr><td>{{ vinculo.codigo }} · {{ vinculo.proveedor }}</td><td><code class="text-body">{{ vinculo.llave_mascara }}</code></td><td>{% if vinculo.activa %}Activa{% else %}Inactiva{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="3" class="text-body-secondary py-2">Todavía no hay proveedores vinculados.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="d-flex gap-2 mt-3"><button class="btn btn-primary px-4" type="submit"><i class="bi bi-check-lg me-1"></i>Guardar</button><a class="btn btn-outline-secondary" href="{% url 'panel:resource_list' 'sucursales' %}">Cancelar</a></div>
+</div>
+<div class="col-xl-4"><div class="sc-help-panel"><i class="bi bi-building-check fs-3 text-primary"></i><h3>Administración de ubicaciones</h3><p>El almacén central y cada sucursal tienen identidad independiente para compras e inventarios.</p><p>Los registros activos de la Etapa 4 continúan disponibles; sus datos nuevos podrán completarse desde Editar.</p><p>La desactivación de una sucursal operativa requiere retirar asignaciones y su instalación de sincronización de forma controlada.</p></div></div>
+</div></form>
+<script src="{% static 'brand/scripts/branch_postal.js' %}"></script>
+{% endblock %}

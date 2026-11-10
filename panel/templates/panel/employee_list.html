@@ -1,0 +1,54 @@
+{% extends 'panel/base.html' %}
+{% block title %}Empleados{% endblock %}
+{% block heading %}Empleados{% endblock %}
+{% block subtitle %}Consulta y administración de empleados{% endblock %}
+{% block heading_action %}
+<a class="btn btn-primary" href="{% url 'panel:resource_create' 'empleados' %}"><i class="bi bi-person-plus-fill me-2"></i>Nuevo Empleado</a>
+{% endblock %}
+{% block content %}
+<div class="card sc-surface">
+  <div class="card-header bg-transparent">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div><h2 class="h6 mb-1">Directorio de empleados</h2><p class="small text-body-secondary mb-0">{{ rows|length }} resultado(s)</p></div>
+      <form method="get" class="d-flex gap-2" role="search">
+        <div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Buscar empleado" aria-label="Buscar empleados"></div>
+        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+      </form>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 sc-data-table sc-employee-table">
+      <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Sucursal - Rol</th><th scope="col">Estado</th><th scope="col" class="text-end">Acciones</th></tr></thead>
+      <tbody>
+      {% for employee in rows %}
+        <tr>
+          <td class="fw-semibold">{{ employee.code }}</td>
+          <td>{{ employee.name }}</td>
+          <td><span class="text-body-secondary">{{ employee.username }}</span></td>
+          <td>
+          {% for a in employee.assignments %}
+            <div class="mb-1"><span class="badge sc-assignment-badge">{{ a.label }}</span></div>
+          {% empty %}
+            <span class="badge text-bg-warning sc-pending">Pendiente</span>
+          {% endfor %}
+          </td>
+          <td>{% if employee.active %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
+          <td class="text-end">
+            <div class="d-inline-flex align-items-center gap-1 sc-row-actions">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'panel:employee_detail' employee.id %}" aria-label="Ver detalle de {{ employee.username }}" title="Ver detalle"><i class="bi bi-eye"></i></a>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'panel:employee_edit' employee.id %}" aria-label="Editar {{ employee.username }}" title="Editar"><i class="bi bi-pencil"></i></a>
+              {% if employee.active %}
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'panel:employee_reset' employee.id %}" title="Restablecer contraseña" aria-label="Restablecer contraseña de {{ employee.username }}"><i class="bi bi-key"></i></a>
+              <form method="post" action="{% url 'panel:deactivate' 'empleados' employee.id %}" class="m-0" onsubmit="return confirm('¿Desactivar a {{ employee.username|escapejs }}?');">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit" title="Desactivar" aria-label="Desactivar {{ employee.username }}"><i class="bi bi-slash-circle"></i></button></form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6"><div class="sc-empty"><i class="bi bi-people"></i><p>No se encontraron empleados.</p></div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iniciar sesión | Vita Suite · Administración</title>
+<link rel="icon" href="{% static 'brand/images/favicon.ico' %}">
+<script>{% include 'panel/includes/theme_init.html' %}</script>
+<link rel="stylesheet" href="{% static 'vendor/adminlte/css/adminlte.min.css' %}">
+<link rel="stylesheet" href="{% static 'brand/styles/emerita_adminlte.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{% static 'brand/styles/scweb.css' %}"></head>
+<body class="bg-body-tertiary">
+<main class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+<div class="sc-login-alternative w-100">
+  <div class="text-center mb-4"><img src="{% static 'brand/images/Logo_Completo_exacto.png' %}" class="img-fluid" alt="Vita Suite"></div>
+  <div class="card card-primary card-outline shadow-sm"><div class="card-header text-center"><h1 class="h4 mb-0">Iniciar sesión</h1></div>
+  <div class="card-body"><p class="text-body-secondary text-center mb-4">Ingresa con tu cuenta administrativa</p>
+    {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" action="{% url 'panel:login' %}" novalidate>{% csrf_token %}
+      {% for field in form %}<div class="mb-3"><label class="form-label fw-medium" for="{{ field.id_for_label }}">{{ field.label }}</label><div class="input-group">{{ field }}<span class="input-group-text"><i class="bi {% if field.name == 'username' %}bi-person-fill{% else %}bi-lock-fill{% endif %}"></i></span></div>{% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+      <button class="btn btn-primary w-100" type="submit"><i class="bi bi-box-arrow-in-right me-1"></i> Entrar</button>
+    </form>
+  </div></div>
+  <p class="text-body-secondary text-center small mt-3">Vita Suite · Administración</p>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script src="{% static 'vendor/adminlte/js/adminlte.min.js' %}"></script>
+</body></html>

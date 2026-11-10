@@ -1,0 +1,16 @@
+{% extends 'panel/base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block heading %}Resumen General{% endblock %}
+{% block subtitle %}Vista de control de la administración central{% endblock %}
+{% block content %}
+<div class="sc-welcome mb-4"><div><span class="sc-eyebrow">SCENTRAL · ADMINISTRACIÓN</span><h2>Bienvenido al centro de operación</h2></div><i class="bi bi-buildings-fill sc-welcome-icon" aria-hidden="true"></i></div>
+<div class="row g-3 mb-4">
+  {% for x in counts %}<div class="col-12 col-sm-6 col-xl-3"><a href="{% url 'panel:resource_list' x.slug %}" class="sc-stat"><span class="sc-stat-icon"><i class="bi {{ x.icon }}"></i></span><div><div class="sc-stat-number">{{ x.count }}</div><div class="sc-stat-name">{{ x.title }}</div></div><i class="bi bi-arrow-up-right sc-stat-arrow"></i></a></div>{% endfor %}
+</div>
+<div class="row g-3">
+  <div class="col-12"><div class="card sc-surface"><div class="card-header bg-transparent"><h3 class="h6 mb-0">Acciones rápidas</h3></div><div class="card-body">
+    {% if quick_actions %}<div class="sc-actions">{% for action in quick_actions %}<a href="{% url 'panel:resource_create' action.kind %}"><i class="bi {{ action.icon }}"></i><span>{{ action.title }}</span><i class="bi bi-arrow-right"></i></a>{% endfor %}</div>
+    {% else %}<p class="text-body-secondary mb-0">No tienes acciones rápidas configuradas para esta cuenta.</p>{% endif %}
+  </div></div></div>
+</div>
+{% endblock %}

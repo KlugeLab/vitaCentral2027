@@ -1,0 +1,48 @@
+{% extends 'panel/base.html' %}
+{% block title %}{% if editing %}Editar Proveedor{% else %}Nuevo Proveedor{% endif %}{% endblock %}
+{% block heading %}{% if editing %}Editar Proveedor{% else %}Nuevo Proveedor{% endif %}{% endblock %}
+{% block subtitle %}Consulta y Administración de Proveedores{% endblock %}
+{% block heading_action %}<a href="{% url 'panel:proveedor_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Volver</a>{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card sc-surface">
+      <div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-truck me-2 text-primary"></i>Datos del proveedor</h2></div>
+      <div class="card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="row g-3">
+            {% for field in form %}
+            <div class="col-12 {% if field.name == 'nombre' %}col-lg-8{% else %}col-md-6{% endif %}">
+              <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          <div class="d-flex gap-2 flex-wrap mt-4 pt-3 border-top">
+            <button class="btn btn-primary px-4" type="submit"><i class="bi bi-check-lg me-1"></i>Guardar</button>
+            <a class="btn btn-outline-secondary" href="{% if editing %}{% url 'panel:proveedor_detail' uid %}{% else %}{% url 'panel:proveedor_list' %}{% endif %}">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4"><div class="sc-help-panel">
+    <i class="bi bi-building-check fs-3 text-primary"></i>
+    <h3>Relación con sucursales</h3>
+    <p>Primero registra aquí el proveedor. Después entra a <strong>Configuración → Sucursales → Editar</strong> para seleccionar el proveedor y capturar la llave que identifica a esa sucursal.</p>
+    <p>La llave es única para la relación entre cada proveedor y sucursal.</p>
+    {% if editing %}<p>La desactivación no elimina las llaves existentes. Puedes reactivar el proveedor desde el campo Estado.</p>{% endif %}
+  </div></div>
+</div>
+{% if editing %}<script>(function(){
+  const form=document.querySelector('form[method="post"]');
+  const estado=form && form.querySelector('select[name="activo"]');
+  if(!estado)return;
+  const inicial='{% if proveedor.activo %}true{% else %}false{% endif %}';
+  form.addEventListener('submit',e=>{if(estado.value!==inicial && !confirm(estado.value==='false'?'¿Desactivar el proveedor? Las llaves relacionadas se conservarán.':'¿Reactivar este proveedor?'))e.preventDefault();});
+})();</script>{% endif %}
+{% endblock %}

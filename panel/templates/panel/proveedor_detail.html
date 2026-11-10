@@ -1,0 +1,33 @@
+{% extends 'panel/base.html' %}
+{% block title %}Detalle de Proveedor{% endblock %}
+{% block heading %}{{ proveedor.nombre }}{% endblock %}
+{% block subtitle %}Consulta y Administración de Proveedores{% endblock %}
+{% block heading_action %}
+<div class="d-flex gap-2 flex-wrap">
+  <a href="{% url 'panel:proveedor_edit' proveedor.uuid %}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Editar</a>
+  <a href="{% url 'panel:proveedor_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Volver</a>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card sc-surface h-100">
+    <div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-truck me-2 text-primary"></i>Datos generales</h2></div>
+    <div class="card-body"><dl class="row mb-0">
+      <dt class="col-sm-4">Código</dt><dd class="col-sm-8"><code class="text-body">{{ proveedor.codigo }}</code></dd>
+      <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8">{{ proveedor.nombre }}</dd>
+      <dt class="col-sm-4">Estado</dt><dd class="col-sm-8">{% if proveedor.activo %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</dd>
+    </dl></div>
+  </div></div>
+  <div class="col-lg-7"><div class="card sc-surface h-100">
+    <div class="card-header bg-transparent"><h2 class="h6 mb-0"><i class="bi bi-shop-window me-2 text-primary"></i>Sucursales vinculadas</h2></div>
+    <div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>Sucursal</th><th>Llave protegida</th><th>Estado</th></tr></thead>
+      <tbody>
+      {% for vinculo in vinculaciones %}<tr><td><strong>{{ vinculo.codigo }}</strong><div class="text-body-secondary small">{{ vinculo.nombre }}</div></td><td><code class="text-body">{{ vinculo.llave_mascara }}</code></td><td>{% if vinculo.activa %}Activa{% else %}Inactiva{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="3" class="text-center py-4 text-body-secondary">{% if vinculaciones_disponibles %}No se encontraron sucursales vinculadas.{% else %}No se pudieron consultar las vinculaciones con los permisos actuales.{% endif %}</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+    <div class="card-body pt-2"><p class="text-body-secondary small mb-0">Las llaves se administran desde la edición de la sucursal correspondiente. Solo se muestra una versión enmascarada.</p></div>
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+VITA SUITE — SCENTRAL / ADMINISTRACION DJANGO
+=============================================
+
+Proyecto independiente del backend SCentralAPI.
+Puerto de este frontend: 8000.
+Puerto de SCentralAPI: 8001.
+
+INSTALACION WINDOWS CMD
+-----------------------
+1. Extraer en una carpeta independiente, por ejemplo:
+   D:\Proyectos\2610 Proyecto Emerita 2027\SCentral\vitaWeb2027
+
+2. Abrir CMD en la carpeta que contiene manage.py.
+
+3. Ejecutar:
+   python -m venv venv
+   call venv\Scripts\activate.bat
+   python -m pip install -r requirements.txt
+   copy .env.example .env
+   python -c "import secrets; print(secrets.token_urlsafe(48))"
+
+4. Pegar clave generada en SECRET_KEY del archivo .env.
+
+5. Ejecutar:
+   python manage.py check
+   python manage.py migrate
+   python manage.py runserver 127.0.0.1:8000
+
+6. Con SCentralAPI en ejecución en 127.0.0.1:8001 abrir:
+   http://127.0.0.1:8000/
+
+7. Iniciar sesión con un administrador de la API que pueda
+   acceder a http://127.0.0.1:8001/admin/.
+
+NOTAS
+-----
+- Integración de sesiones Django Admin: solo para desarrollo local.
+- Para producción requiere un endpoint de autenticación formal, HTTPS,
+  almacenamiento seguro de sesiones y revocación de sesiones remotas.
+- Los modelos del negocio NO se duplican en el frontend.
+- Ver README.md y CONTRATO_INTEGRACION.md para detalles.

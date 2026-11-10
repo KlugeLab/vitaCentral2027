@@ -1,0 +1,1 @@
+Actualización **SCentral frontend v4 → v5**. Lee README_ACTUALIZACION_V5_ADMIN.md del paquete combinado. Mantén `.env`, sesiones y archivos personalizados. El frontend requiere las nuevas rutas de SCentralAPI para las páginas de sucursales y proveedores. Sin nuevas migraciones de SCentral.

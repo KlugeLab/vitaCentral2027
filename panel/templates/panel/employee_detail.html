@@ -1,0 +1,55 @@
+{% extends 'panel/base.html' %}
+{% block title %}Detalle de empleado{% endblock %}
+{% block heading %}Detalle de empleado{% endblock %}
+{% block subtitle %}Información personal, asignaciones y permisos del usuario{% endblock %}
+{% block heading_action %}
+<a href="{% url 'panel:employee_edit' employee.id %}" class="btn btn-primary"><i class="bi bi-pencil me-2"></i>Editar Empleado</a>
+{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card sc-surface h-100">
+      <div class="card-header bg-transparent"><h2 class="h6 mb-0">Datos del empleado</h2></div>
+      <div class="card-body">
+        <div class="sc-detail-avatar mb-3"><i class="bi bi-person-fill"></i></div>
+        <h3 class="h5 mb-1">{{ employee.name }}</h3>
+        <p class="text-body-secondary mb-3">{{ employee.username }}</p>
+        <dl class="sc-detail-list">
+          <dt>Código</dt><dd>{{ employee.code }}</dd>
+          <dt>Usuario</dt><dd>{{ employee.username }}</dd>
+          <dt>Correo electrónico</dt><dd>{{ employee.email|default:'—' }}</dd>
+          <dt>Estado</dt><dd>{% if employee.active %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</dd>
+        </dl>
+        <a href="{% url 'panel:resource_list' 'empleados' %}" class="btn btn-outline-secondary mt-2"><i class="bi bi-arrow-left me-1"></i>Regresar al listado</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card sc-surface mb-3">
+      <div class="card-header bg-transparent"><h2 class="h6 mb-0">Sucursal, rol y permisos</h2></div>
+      <div class="card-body">
+        {% for assignment in employee.assignments %}
+          <div class="sc-detail-assignment {% if not forloop.last %}mb-3{% endif %}">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+              <div><div class="small text-body-secondary">Sucursal</div><strong>{{ assignment.branch_code }} · {{ assignment.branch_name }}</strong></div>
+              <div><div class="small text-body-secondary">Rol</div><strong>{{ assignment.role_code }} · {{ assignment.role_name }}</strong></div>
+              {% if not assignment.is_authorized %}<span class="badge text-bg-warning">Rol o sucursal inactivo</span>{% endif %}
+            </div>
+            <div class="small fw-semibold mb-2">Permisos lógicos del rol</div>
+            {% if assignment.role_permissions %}
+            <div class="d-flex flex-wrap gap-2">
+            {% for permission in assignment.role_permissions %}
+              <span class="badge sc-permission-badge" title="{{ permission.description }}">{{ permission.label }}</span>
+            {% endfor %}
+            </div>
+            {% else %}<p class="small text-body-secondary mb-0">No se encontraron permisos lógicos activos para esta asignación.</p>{% endif %}
+          </div>
+        {% empty %}
+          <div class="sc-detail-pending"><i class="bi bi-exclamation-circle me-2"></i><strong>Pendiente</strong><p class="mb-0 mt-2">El empleado no tiene asignaciones vigentes de sucursal y rol.</p></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="alert alert-info small mb-0"><i class="bi bi-info-circle me-2"></i>Se muestran los permisos lógicos activos definidos para los roles. Su aplicación efectiva en cada sucursal depende de los permisos Django disponibles localmente y del estado de sincronización.</div>
+  </div>
+</div>
+{% endblock %}

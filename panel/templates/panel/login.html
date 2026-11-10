@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso administrativo | Vita Suite</title>
+<script>{% include 'panel/includes/theme_init.html' %}</script>
+<link rel="icon" href="{% static 'brand/images/favicon.ico' %}">
+<link rel="stylesheet" href="{% static 'vendor/adminlte/css/adminlte.min.css' %}">
+<link rel="stylesheet" href="{% static 'brand/styles/emerita_adminlte.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{% static 'brand/styles/scweb.css' %}"></head>
+<body class="sc-login-body"><div class="sc-login-layout">
+<section class="sc-login-art" aria-label="Vita Suite"><img src="{% static 'brand/images/Logo_Completo_exacto.png' %}" alt="Vita Suite" class="sc-login-logo"><div class="sc-login-message"><div class="sc-eyebrow">PLATAFORMA ADMINISTRATIVA</div><h1>Control central.<br>Operación coordinada.</h1><p>Catálogos, empleados, roles y sucursales en un solo entorno administrativo.</p></div><div class="sc-login-brand-line">Emérita Farmacias · Vita Suite</div></section>
+<section class="sc-login-form-side"><div class="sc-login-card"><div class="sc-eyebrow">BIENVENIDO</div><h2>Iniciar sesión</h2><p class="text-body-secondary mb-4">Ingresa con tu cuenta administrativa</p>
+{% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<form method="post" action="{% url 'panel:login' %}" autocomplete="on">{% csrf_token %}
+{% for field in form %}<div class="mb-3"><label for="{{ field.id_for_label }}" class="form-label fw-medium">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+<button type="submit" class="btn btn-primary w-100 py-2 mt-2">Acceder al panel <i class="bi bi-arrow-right ms-2"></i></button></form>
+<div class="sc-login-note"><i class="bi bi-lock-fill me-1"></i> Conección segura</div>
+</div><p class="text-center text-body-secondary small mt-4">Vita Suite · Administración</p></section>
+</div></body></html>

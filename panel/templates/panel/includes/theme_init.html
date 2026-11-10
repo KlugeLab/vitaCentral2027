@@ -1,0 +1,9 @@
+(function () {
+  'use strict';
+  var value = null;
+  try { value = localStorage.getItem('lte-theme'); } catch (e) { /* storage unavailable */ }
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var mode = value === 'dark' || value === 'light' ? value : (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-bs-theme', mode);
+  document.documentElement.style.colorScheme = mode;
+})();

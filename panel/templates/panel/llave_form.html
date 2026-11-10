@@ -1,0 +1,6 @@
+{% extends 'panel/base.html' %}
+{% block title %}Vincular llave{% endblock %}
+{% block heading %}Llave de Proveedor{% endblock %}
+{% block subtitle %}Vincular llave de proveedor con {{ sucursal.codigo }} · {{ sucursal.nombre }}{% endblock %}
+{% block heading_action %}<a class="btn btn-outline-secondary" href="{% url 'panel:sucursal_detail' uid %}">Volver</a>{% endblock %}
+{% block content %}<div class="card sc-surface col-lg-8"><div class="card-body"><form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}{% for f in form %}<div class="mb-3"><label for="{{ f.id_for_label }}" class="form-label">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="form-text">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endfor %}<button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Guardar llave</button></form></div></div>{% endblock %}

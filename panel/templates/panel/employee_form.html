@@ -1,0 +1,59 @@
+{% extends 'panel/base.html' %}
+{% block title %}{% if editing %}Editar Empleado{% else %}Nuevo Empleado{% endif %}{% endblock %}
+{% block heading %}{% if editing %}Editar Empleado{% else %}Nuevo Empleado{% endif %}{% endblock %}
+{% block subtitle %}Registra los datos de acceso, información personal, sucursal, rol y estado del empleado.{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card sc-surface">
+      <div class="card-header bg-transparent"><h2 class="h6 mb-0">{% if editing %}Datos y asignaciones del empleado{% else %}Datos del nuevo empleado{% endif %}</h2></div>
+      <div class="card-body">
+        <form method="post" novalidate>{% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="row g-3">
+          {% for field in form %}
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          </div>
+          {% if editing %}<p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Selecciona una sucursal y un rol para <strong>agregar una asignación</strong>. Las asignaciones existentes se conservan. Para retirar alguna, utiliza la sección Asignaciones.</p>{% endif %}
+          <div class="d-flex gap-2 flex-wrap mt-4 pt-3 border-top">
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Guardar</button>
+            {% if editing %}<a href="{% url 'panel:employee_detail' uid %}" class="btn btn-outline-secondary">Cancelar</a>{% else %}<a href="{% url 'panel:resource_list' 'empleados' %}" class="btn btn-outline-secondary">Cancelar</a>{% endif %}
+            {% if editing and employee.active %}<a href="{% url 'panel:employee_reset' uid %}" class="btn btn-outline-secondary"><i class="bi bi-key me-1"></i>Cambiar contraseña</a>{% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+    {% if editing %}
+    <div class="card sc-surface mt-3">
+      <div class="card-header bg-transparent"><h2 class="h6 mb-0">Asignaciones vigentes</h2></div>
+      <div class="card-body">
+        {% for a in employee.assignments %}
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 {% if not forloop.last %}border-bottom{% endif %}">
+            <div><strong>{{ a.branch_name }}</strong><div class="text-body-secondary small">{{ a.branch_code }} · {{ a.role_name }}</div></div>
+            <span class="badge text-bg-success">Vigente</span>
+          </div>
+        {% empty %}
+          <p class="text-body-secondary mb-0">Este empleado aún no tiene sucursal ni rol. Pendiente de asignación.</p>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-xl-4">
+    <div class="sc-help-panel">
+      <i class="bi bi-shield-check fs-3 text-primary"></i>
+      <h3>Acceso y permisos</h3>
+      <p>El empleado recibirá automáticamente los permisos asociados al rol seleccionado.</p>
+      <p>El empleado quedará asociado a la sucursal seleccionada.</p>
+      <p class="mb-0">La contraseña es obligatoria al crear al empleado.</p>
+      {% if not editing %}<div class="small mt-3 pt-3 border-top">Una vez creado, entra a <strong>Editar</strong> para habilitar y asignar la sucursal y el rol. El empleado se crea en estado <strong>Activo</strong>.</div>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

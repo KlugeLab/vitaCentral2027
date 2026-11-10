@@ -1,0 +1,328 @@
+/* =========================================================
+   Emérita Farmacias + AdminLTE 4 / Bootstrap 5
+   Archivo sugerido: static/brand/styles/emerita_adminlte.css
+   Cargar DESPUÉS de adminlte.min.css
+   ========================================================= */
+
+:root,
+[data-bs-theme="light"] {
+  /* Paleta institucional */
+  --emerita-turquoise: #009FAB;
+  --emerita-navy: #2E3B53;
+  --emerita-gray: #A7B4BB;
+  --emerita-light: #F4F7F8;
+  --emerita-white: #FFFFFF;
+
+  --emerita-turquoise-rgb: 0, 159, 171;
+  --emerita-navy-rgb: 46, 59, 83;
+  --emerita-gray-rgb: 167, 180, 187;
+
+  /* Bootstrap base */
+  --bs-primary: var(--emerita-turquoise);
+  --bs-primary-rgb: var(--emerita-turquoise-rgb);
+
+  --bs-secondary: var(--emerita-navy);
+  --bs-secondary-rgb: var(--emerita-navy-rgb);
+
+  --bs-info: var(--emerita-gray);
+  --bs-info-rgb: var(--emerita-gray-rgb);
+
+  --bs-dark: var(--emerita-navy);
+  --bs-dark-rgb: var(--emerita-navy-rgb);
+
+  --bs-link-color: var(--emerita-turquoise);
+  --bs-link-color-rgb: var(--emerita-turquoise-rgb);
+  --bs-link-hover-color: #007F89;
+  --bs-link-hover-color-rgb: 0, 127, 137;
+
+  --bs-focus-ring-color: rgba(var(--emerita-turquoise-rgb), 0.25);
+
+  /* Fondos y bordes suaves */
+  --bs-primary-bg-subtle: #E5F7F8;
+  --bs-primary-border-subtle: #99D9DE;
+  --bs-primary-text-emphasis: #005E66;
+
+  --bs-secondary-bg-subtle: #EAECEF;
+  --bs-secondary-border-subtle: #ABB1BC;
+  --bs-secondary-text-emphasis: var(--emerita-navy);
+
+  --bs-info-bg-subtle: #F0F4F5;
+  --bs-info-border-subtle: var(--emerita-gray);
+  --bs-info-text-emphasis: #4E5B62;
+}
+
+[data-bs-theme="dark"] {
+  --bs-primary: #009FAB;
+  --bs-primary-rgb: 0, 159, 171;
+
+  --bs-secondary: #A7B4BB;
+  --bs-secondary-rgb: 167, 180, 187;
+
+  --bs-info: #A7B4BB;
+  --bs-info-rgb: 167, 180, 187;
+
+  --bs-link-color: #2BC7D1;
+  --bs-link-hover-color: #74DCE2;
+
+  --bs-primary-bg-subtle: #003F45;
+  --bs-primary-border-subtle: #007F89;
+  --bs-primary-text-emphasis: #74DCE2;
+
+  --bs-secondary-bg-subtle: #263141;
+  --bs-secondary-border-subtle: #58667A;
+  --bs-secondary-text-emphasis: #D7DEE2;
+}
+
+/* =========================================================
+   Botones Bootstrap
+   ========================================================= */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #009FAB;
+  --bs-btn-border-color: #009FAB;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #008B96;
+  --bs-btn-hover-border-color: #00818A;
+  --bs-btn-focus-shadow-rgb: 0, 159, 171;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #007F89;
+  --bs-btn-active-border-color: #00747D;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #009FAB;
+  --bs-btn-disabled-border-color: #009FAB;
+}
+
+.btn-secondary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #2E3B53;
+  --bs-btn-border-color: #2E3B53;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #243047;
+  --bs-btn-hover-border-color: #202A3F;
+  --bs-btn-focus-shadow-rgb: 46, 59, 83;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #202A3F;
+  --bs-btn-active-border-color: #1A2335;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #2E3B53;
+  --bs-btn-disabled-border-color: #2E3B53;
+}
+
+.btn-info {
+  --bs-btn-color: #2E3B53;
+  --bs-btn-bg: #A7B4BB;
+  --bs-btn-border-color: #A7B4BB;
+  --bs-btn-hover-color: #2E3B53;
+  --bs-btn-hover-bg: #97A7AF;
+  --bs-btn-hover-border-color: #8DA0A8;
+  --bs-btn-focus-shadow-rgb: 167, 180, 187;
+  --bs-btn-active-color: #2E3B53;
+  --bs-btn-active-bg: #8DA0A8;
+  --bs-btn-active-border-color: #83969F;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #009FAB;
+  --bs-btn-border-color: #009FAB;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #009FAB;
+  --bs-btn-hover-border-color: #009FAB;
+  --bs-btn-focus-shadow-rgb: 0, 159, 171;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #007F89;
+  --bs-btn-active-border-color: #007F89;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #2E3B53;
+  --bs-btn-border-color: #2E3B53;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2E3B53;
+  --bs-btn-hover-border-color: #2E3B53;
+  --bs-btn-focus-shadow-rgb: 46, 59, 83;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #202A3F;
+  --bs-btn-active-border-color: #202A3F;
+}
+
+/* =========================================================
+   Badges, fondos y utilidades text-bg
+   ========================================================= */
+.text-bg-primary,
+.bg-primary {
+  color: #fff !important;
+  background-color: #009FAB !important;
+}
+
+.text-bg-secondary,
+.bg-secondary {
+  color: #fff !important;
+  background-color: #2E3B53 !important;
+}
+
+.text-bg-info,
+.bg-info {
+  color: #2E3B53 !important;
+  background-color: #A7B4BB !important;
+}
+
+.text-primary { color: #009FAB !important; }
+.text-secondary { color: #2E3B53 !important; }
+.text-info { color: #6F8088 !important; }
+
+.border-primary { border-color: #009FAB !important; }
+.border-secondary { border-color: #2E3B53 !important; }
+.border-info { border-color: #A7B4BB !important; }
+
+/* =========================================================
+   Cards de AdminLTE
+   ========================================================= */
+.card-primary,
+.bg-primary,
+.text-bg-primary {
+  --lte-card-variant-bg: #009FAB;
+  --lte-card-variant-bg-rgb: 0, 159, 171;
+  --lte-card-variant-color: #fff;
+  --lte-card-variant-color-rgb: 255, 255, 255;
+}
+
+.card-secondary,
+.bg-secondary,
+.text-bg-secondary {
+  --lte-card-variant-bg: #2E3B53;
+  --lte-card-variant-bg-rgb: 46, 59, 83;
+  --lte-card-variant-color: #fff;
+  --lte-card-variant-color-rgb: 255, 255, 255;
+}
+
+.card-info,
+.bg-info,
+.text-bg-info {
+  --lte-card-variant-bg: #A7B4BB;
+  --lte-card-variant-bg-rgb: 167, 180, 187;
+  --lte-card-variant-color: #2E3B53;
+  --lte-card-variant-color-rgb: 46, 59, 83;
+}
+
+.card.card-primary.card-outline {
+  border-top-color: #009FAB;
+}
+
+.card.card-secondary.card-outline {
+  border-top-color: #2E3B53;
+}
+
+.card.card-info.card-outline {
+  border-top-color: #A7B4BB;
+}
+
+/* =========================================================
+   Sidebar / Navbar AdminLTE
+   ========================================================= */
+.app-sidebar {
+  --lte-sidebar-color: #E7ECEF;
+  --lte-sidebar-hover-color: #FFFFFF;
+  --lte-sidebar-active-color: #FFFFFF;
+  --lte-sidebar-hover-bg: rgba(0, 159, 171, 0.18);
+  --lte-sidebar-menu-active-bg: #009FAB;
+  --lte-sidebar-menu-active-color: #FFFFFF;
+  --lte-sidebar-submenu-color: #CBD4D9;
+  --lte-sidebar-submenu-hover-color: #FFFFFF;
+  --lte-sidebar-submenu-hover-bg: rgba(0, 159, 171, 0.14);
+  --lte-sidebar-submenu-active-color: #FFFFFF;
+  --lte-sidebar-submenu-active-bg: rgba(0, 159, 171, 0.28);
+  --lte-sidebar-header-color: #A7B4BB;
+}
+
+.app-sidebar.bg-body-secondary,
+.app-sidebar[data-bs-theme="dark"] {
+  background-color: #2E3B53 !important;
+}
+
+.app-header.navbar {
+  border-bottom: 3px solid #009FAB;
+}
+
+.brand-link .brand-text {
+  color: #FFFFFF;
+  font-weight: 600 !important;
+  letter-spacing: .02em;
+}
+
+/* =========================================================
+   Forms
+   ========================================================= */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #009FAB;
+  box-shadow: 0 0 0 .25rem rgba(0, 159, 171, .25);
+}
+
+.form-check-input:checked {
+  background-color: #009FAB;
+  border-color: #009FAB;
+}
+
+.input-group-text {
+  color: #2E3B53;
+}
+
+/* =========================================================
+   Links y paginación
+   ========================================================= */
+a {
+  color: #009FAB;
+}
+
+a:hover {
+  color: #007F89;
+}
+
+.page-link {
+  color: #009FAB;
+}
+
+.active > .page-link,
+.page-link.active {
+  color: #fff;
+  background-color: #009FAB;
+  border-color: #009FAB;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: #009FAB;
+}
+
+/* =========================================================
+   Login
+   ========================================================= */
+.login-logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-box .card-primary.card-outline {
+  border-top-color: #009FAB;
+}
+
+/* =========================================================
+   Sugerencia: mantener colores semánticos
+   success, warning y danger se conservan para estados reales.
+   ========================================================= */
+
+.sidebar-brand .brand-text:hover {
+  color: #009FAB;
+}
+
+.sidebar-brand .brand-link .brand-image {
+  box-shadow: none !important;
+  background: transparent !important;
+  opacity: 1;
+}
+
+.sidebar-brand .brand-link:hover .brand-image {
+  filter: brightness(0) invert(1);
+}

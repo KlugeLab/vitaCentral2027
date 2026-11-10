@@ -1,0 +1,25 @@
+{% extends 'panel/base.html' %}
+{% block title %}Detalle de Sucursal{% endblock %}
+{% block heading %}{{ sucursal.nombre }}{% endblock %}
+{% block subtitle %}Consulta y Administración de Sucursales{% endblock %}
+{% block heading_action %}<div class="d-flex gap-2"><a href="{% url 'panel:sucursal_edit' sucursal.uuid %}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Editar</a><a href="{% url 'panel:resource_list' 'sucursales' %}" class="btn btn-outline-secondary">Volver</a></div>{% endblock %}
+{% block content %}
+<div class="row g-4"><div class="col-xl-6"><div class="card sc-surface h-100"><div class="card-header bg-transparent"><h2 class="h6 mb-0">Ubicación y dirección</h2></div><div class="card-body"><dl class="row mb-0">
+<dt class="col-sm-4">Código</dt><dd class="col-sm-8">{{ sucursal.codigo }}</dd>
+<dt class="col-sm-4">Tipo</dt><dd class="col-sm-8">{% if sucursal.tipo == 'CENTRAL' %}Almacén central{% else %}Sucursal{% endif %}</dd>
+<dt class="col-sm-4">Estado</dt><dd class="col-sm-8">{% if sucursal.activa %}<span class="badge text-bg-success">Activa</span>{% else %}<span class="badge text-bg-secondary">Inactiva</span>{% endif %}</dd>
+<dt class="col-sm-4">Entidad</dt><dd class="col-sm-8">{{ sucursal.estado_nombre|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Municipio</dt><dd class="col-sm-8">{{ sucursal.municipio_nombre|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Código Postal</dt><dd class="col-sm-8">{{ sucursal.codigo_postal_texto|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Colonia</dt><dd class="col-sm-8">{{ sucursal.colonia_nombre|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Domicilio</dt><dd class="col-sm-8">{{ sucursal.calle }} {{ sucursal.numero_exterior }} {% if sucursal.numero_interior %}Int. {{ sucursal.numero_interior }}{% endif %}</dd>
+</dl></div></div></div>
+<div class="col-xl-6"><div class="card sc-surface h-100"><div class="card-header bg-transparent"><h2 class="h6 mb-0">Datos fiscales y contacto</h2></div><div class="card-body"><dl class="row mb-0">
+<dt class="col-sm-4">RFC</dt><dd class="col-sm-8">{{ sucursal.rfc|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Domicilio fiscal</dt><dd class="col-sm-8">{{ sucursal.domicilio_fiscal|default:'Pendiente'|linebreaksbr }}</dd>
+<dt class="col-sm-4">Correo</dt><dd class="col-sm-8">{{ sucursal.correo|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Teléfono</dt><dd class="col-sm-8">{{ sucursal.telefono|default:'Pendiente' }}</dd>
+<dt class="col-sm-4">Versión</dt><dd class="col-sm-8">{{ sucursal.version|default:'1' }}</dd>
+</dl></div></div></div></div>
+<div class="card sc-surface mt-4"><div class="card-header bg-transparent d-flex align-items-center justify-content-between flex-wrap gap-2"><h2 class="h6 mb-0"><i class="bi bi-truck me-2"></i>Llaves de mayoristas / proveedores</h2><a href="{% url 'panel:sucursal_edit' sucursal.uuid %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>Administrar desde Editar</a></div><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>Proveedor</th><th>Código</th><th>Llave (protegida)</th><th>Estado</th></tr></thead><tbody>{% for clave in claves %}<tr><td>{{ clave.proveedor_nombre }}</td><td>{{ clave.proveedor_codigo }}</td><td><code class="text-body">{{ clave.llave_mascara }}</code></td><td>{% if clave.activa %}Activa{% else %}Inactiva{% endif %}</td></tr>{% empty %}<tr><td colspan="4" class="text-center text-body-secondary py-4">No hay llaves asociadas.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

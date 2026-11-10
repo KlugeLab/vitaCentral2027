@@ -1,0 +1,42 @@
+{% extends 'panel/base.html' %}
+{% block title %}Roles{% endblock %}
+{% block heading %}Roles{% endblock %}
+{% block subtitle %}Consulta y Administración de Roles{% endblock %}
+{% block heading_action %}<a href="{% url 'panel:resource_create' 'roles' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Nuevo Rol</a>{% endblock %}
+{% block content %}
+<div class="card sc-surface">
+  <div class="card-header bg-transparent">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div><h2 class="h6 mb-1">Directorio de roles</h2><p class="small text-body-secondary mb-0">{{ rows|length }} resultado(s)</p></div>
+      <form method="get" role="search" class="d-flex gap-2">
+        <div class="input-group"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Buscar rol" aria-label="Buscar roles"></div>
+        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+      </form>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 sc-data-table">
+      <thead><tr><th scope="col">Rol</th><th scope="col">Código</th><th scope="col">Descripción</th><th scope="col">Permisos</th><th scope="col">Estado</th><th scope="col" class="text-end">Acciones</th></tr></thead>
+      <tbody>
+      {% for role in rows %}
+        <tr>
+          <td><div class="d-flex align-items-center gap-2"><span class="badge text-bg-primary sc-role-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span><span class="fw-semibold">{{ role.nombre }}</span></div></td>
+          <td><code class="text-body">{{ role.codigo }}</code></td>
+          <td>{{ role.descripcion }}</td>
+          <td><span class="badge text-bg-secondary">{{ role.permisos_count }} permiso{{ role.permisos_count|pluralize }}</span></td>
+          <td>{% if role.activo %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
+          <td class="text-end">
+            <div class="d-inline-flex align-items-center gap-1 sc-row-actions">
+              <a class="btn btn-sm btn-outline-info" href="{% url 'panel:role_detail' role.uuid %}" title="Ver detalle" aria-label="Ver {{ role.nombre }}"><i class="bi bi-eye" aria-hidden="true"></i></a>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'panel:role_edit' role.uuid %}" title="Editar" aria-label="Editar {{ role.nombre }}"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+              {% if role.activo %}<a class="btn btn-sm btn-outline-primary" href="{% url 'panel:role_permissions' role.uuid %}" title="Administrar permisos" aria-label="Permisos de {{ role.nombre }}"><i class="bi bi-shield-lock" aria-hidden="true"></i></a>
+              <form method="post" class="m-0" action="{% url 'panel:deactivate' 'roles' role.uuid %}" onsubmit="return confirm('¿Confirmas que deseas desactivar este rol?');">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit" title="Desactivar" aria-label="Desactivar {{ role.nombre }}"><i class="bi bi-slash-circle" aria-hidden="true"></i></button></form>{% endif %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="6"><div class="sc-empty"><i class="bi bi-person-badge"></i><p>No se encontraron roles.</p></div></td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
